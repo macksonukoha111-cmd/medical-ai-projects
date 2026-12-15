@@ -379,7 +379,19 @@ print(validation_masks.shape)
 # --------------------------------
 
 volume_index = 0
-slice_index = 8
+
+# Find a depth slice containing foreground voxels
+foreground_per_slice = validation_masks[
+    volume_index,
+    0
+].sum(dim=(0, 1))
+
+slice_index = torch.argmax(
+    foreground_per_slice
+).item()
+
+print("\nDisplayed validation slice:")
+print(slice_index)
 
 input_slice = validation_volumes[
     volume_index,
